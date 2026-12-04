@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Convite de casamento de Gabriel & Keith — 06 de setembro de 2027, Analema Eventos, Ubatuba-SP." />
+  <title>Gabriel & Keith | Convite de Casamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --paper: #fbf9f7;
+      --sand: #f3eee9;
+      --line: #e7ddd3;
+      --gold: #b89a7b;
+      --gold-dark: #a07f5f;
+      --ink: #3f3a36;
+      --muted: #7a746d;
+      --sea: #9fb6b3;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- UTIL ---------- */
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .script { font-family: 'Parisienne', cursive; }
+    .container {
+      width: min(920px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 28px auto;
+      color: var(--gold);
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      width: 90px;
+      background: linear-gradient(to right, transparent, #d9cabb);
+    }
+    .divider::after {
+      background: linear-gradient(to left, transparent, #d9cabb);
+    }
+    .divider svg { width: 18px; height: 18px; fill: none; stroke: var(--gold); stroke-width: 1.2; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- COVER / OPENING ---------- */
+    #cover {
+      position: fixed;
+      inset: 0;
+      background: #fcfaf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      transition: opacity 1s ease, visibility 1s ease;
+      padding: 24px;
+    }
+    #cover.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .cover-inner {
+      text-align: center;
+      max-width: 520px;
+      padding: 56px 32px 48px;
+      position: relative;
+      background: #fff;
+      border: 1px solid #efe7de;
+      box-shadow: 0 20px 60px rgba(63, 58, 54, 0.06);
+    }
+    .cover-inner::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid #eadfce;
+      pointer-events: none;
+    }
+    .cover-monogram {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      letter-spacing: 0.5em;
+      color: var(--gold);
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+    .cover-kicker {
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .cover-names {
+      font-family: 'Parisienne', cursive;
+      font-size: clamp(44px, 9vw, 74px);
+      color: #5a4f47;
+      line-height: 1.15;
+      margin: 10px 0 6px;
+      font-weight: 400;
+    }
+    .cover-names .amp {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.45em;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      margin: 6px 0;
+      font-style: italic;
+    }
+    .cover-date {
+      font-size: 12px;
+      letter-spacing: 0.35em;
+      color: var(--muted);
+      margin-top: 28px;
+      text-transform: uppercase;
+    }
+    .cover-line {
+      width: 1px;
+      height: 46px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      margin: 30px auto 26px;
+    }
+    .open-btn {
+      appearance: none;
+      border: 1px solid #d8cabb;
+      background: transparent;
+      color: #6a5f56;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      padding: 16px 34px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      position: relative;
+    }
+    .open-btn:hover {
+      background: #b89a7b;
+      color: #fff;
+      border-color: #b89a7b;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(184, 154, 123, 0.25);
+    }
+    .seal {
+      width: 54px;
+      height: 54px;
+      border: 1px solid #dccfbe;
+      border-radius: 50%;
+      margin: 0 auto 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-style: italic;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      padding: 90px 24px 0;
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #fbf8f5 60%, #f5f1ec 100%);
+      overflow: hidden;
+    }
+    .hero-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 220px;
+      background: radial-gradient(ellipse 60% 80% at 50% -10%, #f3ede6 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-bottom: 40px;
+      max-width: 760px;
+    }
+    .hero-kicker {
+      font-size: 10px;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+      display: block;
+    }
+    .hero-names {
+      font-family: 'Parisienne', cursive;
+      font-size: clamp(56px, 11vw, 112px);
+      line-height: 1.05;
+      color: #544840;
+      margin: 0;
+      font-weight: 400;
+    }
+    .hero-names .ampersand {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.38em;
+      font-style: italic;
+      color: var(--gold);
+      margin: 8px 0 4px;
+      letter-spacing: 0.15em;
+    }
+    .hero-phrase {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 2.8vw, 24px);
+      color: #6d665f;
+      margin-top: 30px;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      line-height: 1.8;
+    }
+    .hero-date-line {
+      margin-top: 34px;
+      font-size: 12px;
+      letter-spacing: 0.4em;
+      color: #6a625b;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .scroll-hint {
+      margin-top: 44px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: #a79d93;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .scroll-hint .arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 1px solid #c9bba9;
+      border-bottom: 1px solid #c9bba9;
+      transform: rotate(45deg);
+      animation: bob 2.2s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 0.4; }
+      50% { transform: rotate(45deg) translate(5px, 5px); opacity: 1; }
+    }
+
+    /* beach scene */
+    .beach-scene {
+      width: 100%;
+      margin-top: 10px;
+      line-height: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .beach-scene svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ---------- MESSAGE ---------- */
+    .message {
+      padding: 96px 0 88px;
+      background: var(--white);
+      text-align: center;
+    }
+    .message .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      line-height: 0.8;
+      color: #e3d6c8;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .message-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 3.5vw, 34px);
+      line-height: 1.85;
+      color: #5a544e;
+      max-width: 720px;
+      margin: 0 auto;
+      font-weight: 400;
+    }
+    .message-text em {
+      color: #8a7663;
+      font-style: italic;
+    }
+    .message-sign {
+      margin-top: 34px;
+      font-family: 'Parisienne', cursive;
+      font-size: 38px;
+      color: var(--gold);
+    }
+    .wave-divider {
+      margin: 30px auto 0;
+      max-width: 420px;
+      color: #bfd3cf;
+    }
+    .wave-divider svg { width: 100%; height: auto; display: block; }
+
+    /* ---------- DATE SECTION ---------- */
+    .date-section {
+      padding: 100px 0;
+      background: var(--paper);
+      text-align: center;
+      position: relative;
+    }
+    .date-card {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 54px 28px 48px;
+      background: #fff;
+      border: 1px solid #ece3d8;
+      position: relative;
+    }
+    .date-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid #efe6da;
+      pointer-events: none;
+    }
+    .card-sea-icon { width: 110px; margin: 0 auto 14px; }
+    .card-sea-icon svg { width: 100%; height: auto; display: block; }
+    .date-label {
+      font-size: 10px;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+    .date-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin: 10px 0 8px;
+      flex-wrap: wrap;
+    }
+    .date-side {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7a7169;
+      min-width: 120px;
+      padding: 14px 0;
+      border-top: 1px solid #ddcfbf;
+      border-bottom: 1px solid #ddcfbf;
+    }
+    .date-day {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 92px;
+      line-height: 0.85;
+      color: #5b5048;
+      font-weight: 500;
+      min-width: 120px;
+    }
+    .date-month {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #6d645c;
+      margin-top: 18px;
+    }
+    .date-year {
+      font-size: 13px;
+      letter-spacing: 0.55em;
+      color: var(--gold);
+      margin-top: 10px;
+      font-weight: 500;
+    }
+    .date-time {
+      margin-top: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      color: #6d645c;
+      letter-spacing: 0.12em;
+    }
+
+    /* countdown */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 42px;
+      flex-wrap: wrap;
+    }
+    .count-box {
+      min-width: 78px;
+      padding: 16px 10px 14px;
+      background: #fbf8f5;
+      border: 1px solid #efe7dc;
+    }
+    .count-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      line-height: 1;
+      color: #5f544c;
+      display: block;
+      font-weight: 500;
+    }
+    .count-label {
+      display: block;
+      margin-top: 8px;
+      font-size: 8px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #8a827a;
+    }
+    .countdown-note {
+      margin-top: 22px;
+      font-size: 11px;
+      color: #9a928a;
+      letter-spacing: 0.08em;
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+    }
+
+    /* ---------- VENUE ---------- */
+    .venue {
+      padding: 100px 0;
+      background: #fff;
+      text-align: center;
+    }
+    .venue-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 24px;
+      color: var(--gold);
+    }
+    .venue-icon svg {
+      width: 56px;
+      height: 56px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .venue-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 6vw, 58px);
+      color: #544a43;
+      margin: 10px 0 8px;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+    .venue-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #8a7d70;
+      padding: 10px 18px;
+      border-top: 1px solid #e6dace;
+      border-bottom: 1px solid #e6dace;
+    }
+    .venue-address {
+      margin: 32px auto 0;
+      font-size: 14px;
+      line-height: 2;
+      color: #6f6962;
+      letter-spacing: 0.03em;
+      max-width: 420px;
+    }
+    .venue-address strong {
+      color: #5a544e;
+      font-weight: 500;
+    }
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 36px;
+      padding: 16px 32px;
+      border: 1px solid #d8cabb;
+      color: #6a5f56;
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      transition: all 0.35s ease;
+      background: transparent;
+    }
+    .map-btn:hover {
+      background: #b89a7b;
+      color: #fff;
+      border-color: #b89a7b;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(184, 154, 123, 0.22);
+    }
+    .map-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    /* ---------- DETAILS STRIP ---------- */
+    .details-strip {
+      padding: 0 0 100px;
+      background: #fff;
+    }
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid #ece3d8;
+      background: #fff;
+    }
+    .detail-item {
+      padding: 40px 24px;
+      text-align: center;
+      border-right: 1px solid #ece3d8;
+    }
+    .detail-item:last-child { border-right: none; }
+    .detail-icon {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto 16px;
+      color: var(--gold);
+    }
+    .detail-icon svg {
+      width: 28px; height: 28px;
+      stroke: var(--gold); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .detail-label {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #8a827a;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: #5a544e;
+      line-height: 1.5;
+    }
+
+    /* ---------- RSVP ---------- */
+    .rsvp {
+      padding: 92px 0 20px;
+      background: #fff;
+      text-align: center;
+    }
+    .rsvp-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 3vw, 28px);
+      line-height: 1.85;
+      color: #5e5751;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .rsvp-deadline {
+      margin: 22px auto 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 5vw, 52px);
+      color: #5b5048;
+      letter-spacing: 0.12em;
+      font-weight: 500;
+    }
+    .rsvp-note {
+      margin-top: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: #8a827a;
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+      padding: 17px 30px;
+      background: #7f9f8a;
+      color: #fff;
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      transition: all 0.35s ease;
+      border: 1px solid #7f9f8a;
+    }
+    .whatsapp-btn:hover {
+      background: #6f8f7a;
+      border-color: #6f8f7a;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(127, 159, 138, 0.25);
+    }
+    .whatsapp-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .rsvp-small {
+      margin-top: 14px;
+      font-size: 10px;
+      color: #a7a097;
+      letter-spacing: 0.02em;
+    }
+
+    /* ---------- GIFTS ---------- */
+    .gifts {
+      padding: 96px 0 100px;
+      background: var(--paper);
+      text-align: center;
+    }
+    .gifts-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5.5vw, 54px);
+      color: #544a43;
+      margin: 10px 0 14px;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+    .gifts-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(19px, 2.8vw, 24px);
+      line-height: 1.85;
+      color: #6a645d;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .gift-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 36px;
+      padding: 17px 34px;
+      background: #b89a7b;
+      color: #fff;
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      transition: all 0.35s ease;
+      border: 1px solid #b89a7b;
+    }
+    .gift-btn:hover {
+      background: #a48567;
+      border-color: #a48567;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(184, 154, 123, 0.28);
+    }
+    .gift-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .sea-motif {
+      width: 120px;
+      margin: -6px auto 18px;
+    }
+    .sea-motif svg { width: 100%; height: auto; display: block; }
+
+    /* ---------- CLOSING ---------- */
+    .closing {
+      padding: 100px 24px 60px;
+      background: linear-gradient(180deg, #f7f3ef 0%, #fbf9f7 40%, #ffffff 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .closing-phrase {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 4.5vw, 42px);
+      color: #5a514a;
+      line-height: 1.7;
+      margin: 0 auto;
+      max-width: 700px;
+      font-weight: 400;
+    }
+    .closing-phrase .highlight {
+      font-family: 'Parisienne', cursive;
+      color: var(--gold-dark);
+      font-size: 1.25em;
+      display: block;
+      margin-top: 8px;
+    }
+    .closing-names {
+      margin-top: 38px;
+      font-size: 11px;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: #7a726b;
+      font-weight: 500;
+    }
+    .closing-date {
+      margin-top: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+    }
+
+    .sea-footer {
+      background: #fff;
+      line-height: 0;
+      padding-top: 10px;
+    }
+    .sea-footer svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 90px;
+    }
+    .footer {
+      padding: 24px 24px 40px;
+      text-align: center;
+      background: #fff;
+    }
+    .footer-heart {
+      color: #d6c6b5;
+      margin-bottom: 10px;
+    }
+    .footer-heart svg { width: 18px; height: 18px; fill: #d9cabb; stroke: none; }
+    .footer p {
+      margin: 0;
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #b0a79d;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 700px) {
+      .cover-inner { padding: 48px 24px 40px; }
+      .date-grid { gap: 14px; }
+      .date-side { min-width: 90px; font-size: 17px; }
+      .date-day { font-size: 78px; min-width: 90px; }
+      .details-grid { grid-template-columns: 1fr; }
+      .detail-item {
+        border-right: none;
+        border-bottom: 1px solid #ece3d8;
+        padding: 32px 20px;
+      }
+      .detail-item:last-child { border-bottom: none; }
+      .count-box { min-width: 68px; }
+      .message { padding: 76px 0 70px; }
+      .date-section, .venue, .closing { padding: 80px 0; }
+      .closing { padding: 80px 24px 50px; }
+    }
+
+    @media (max-width: 420px) {
+      .date-side { min-width: 72px; font-size: 14px; letter-spacing: 0.12em; }
+      .date-day { font-size: 68px; min-width: 70px; }
+      .countdown { gap: 10px; }
+      .count-box { min-width: 62px; padding: 14px 6px 12px; }
+      .count-num { font-size: 34px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .scroll-hint .arrow { animation: none; }
+      #cover { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER / ABERTURA -->
+  <div id="cover" aria-label="Abrir convite">
+    <div class="cover-inner">
+      <div class="seal">G&K</div>
+      <p class="cover-kicker">Convite de Casamento</p>
+      <p class="cover-monogram">G &bull; K</p>
+      <h1 class="cover-names">
+        Gabriel
+        <span class="amp">&amp;</span>
+        Keith
+      </h1>
+      <p class="cover-date">06 . 09 . 2027</p>
+      <div class="cover-line"></div>
+      <button class="open-btn" id="openBtn" type="button" aria-label="Abrir convite">
+        Abrir convite
+      </button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" id="inicio">
+    <div class="hero-top"></div>
+    <div class="hero-content reveal">
+      <span class="hero-kicker">Com a bênção de Deus</span>
+      <h2 class="hero-names">
+        Gabriel
+        <span class="ampersand">e</span>
+        Keith
+      </h2>
+      <p class="hero-phrase">
+        Convidam você para celebrar o dia em que<br />
+        suas histórias se tornam uma só.
+      </p>
+      <p class="hero-date-line">06 de Setembro de 2027 &bull; 16:00</p>
+      <a class="scroll-hint" href="#mensagem" aria-label="Rolar para baixo">
+        <span>Deslize</span>
+        <span class="arrow"></span>
+      </a>
+    </div>
+
+    <!-- Beach illustration -->
+    <div class="beach-scene" aria-hidden="true">
+      <svg viewBox="0 0 1440 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="sea1" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#dceae8;stop-opacity:0.5" />
+            <stop offset="100%" style="stop-color:#c5d8d5;stop-opacity:0.8" />
+          </linearGradient>
+          <linearGradient id="sea2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#c9d9d6;stop-opacity:0.6" />
+            <stop offset="100%" style="stop-color:#b3caca;stop-opacity:0.9" />
+          </linearGradient>
+          <linearGradient id="sandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#efe6d8;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#e6d9c8;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <!-- soft horizon glow -->
+        <ellipse cx="720" cy="120" rx="420" ry="60" fill="#f3ece3" opacity="0.9"/>
+        <!-- distant birds -->
+        <path d="M610 78 Q620 70 630 78 Q640 70 650 78" fill="none" stroke="#cfc2b2" stroke-width="1.2"/>
+        <path d="M760 58 Q768 52 776 58 Q784 52 792 58" fill="none" stroke="#d6cabb" stroke-width="1"/>
+        <path d="M700 95 Q706 90 712 95 Q718 90 724 95" fill="none" stroke="#d6cabb" stroke-width="0.9"/>
+        <!-- sea layers -->
+        <path d="M0,130 C120,118 240,142 360,128 C480,114 600,140 720,126 C840,112 960,140 1080,126 C1200,112 1320,136 1440,124 L1440,260 L0,260 Z" fill="url(#sea1)"/>
+        <path d="M0,160 C100,150 220,172 340,158 C460,144 580,170 700,156 C820,142 940,168 1060,154 C1180,140 1300,164 1440,152 L1440,260 L0,260 Z" fill="url(#sea2)"/>
+        <!-- foam line -->
+        <path d="M0,178 C80,170 180,188 280,176 C380,164 480,186 580,174 C680,162 780,186 880,174 C980,162 1080,184 1180,172 C1280,162 1360,180 1440,172" fill="none" stroke="#f7f4f0" stroke-width="2" opacity="0.9"/>
+        <path d="M0,186 C90,180 190,196 290,186 C390,176 490,196 590,186 C690,176 790,196 890,186 C990,176 1090,194 1190,184 C1290,176 1360,190 1440,182" fill="none" stroke="#f2eeea" stroke-width="1.2" opacity="0.7"/>
+        <!-- sand -->
+        <path d="M0,200 C120,192 260,210 380,200 C500,190 620,214 740,202 C860,190 980,212 1100,200 C1220,188 1340,206 1440,198 L1440,260 L0,260 Z" fill="url(#sandGrad)"/>
+        <!-- subtle shells / details -->
+        <ellipse cx="260" cy="228" rx="8" ry="3" fill="#ddd0bf" opacity="0.6"/>
+        <ellipse cx="980" cy="236" rx="6" ry="2.5" fill="#ddd0bf" opacity="0.5"/>
+        <path d="M1180 222 L1183 216 L1186 222 L1183 220 Z" fill="#d8cabb" opacity="0.5"/>
+      </svg>
+    </div>
+  </header>  <!-- MENSAGEM -->
+  <section class="message" id="mensagem">
+    <div class="container reveal">
+      <span class="eyebrow">Um convite especial</span>
+      <div class="divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.35-10.2-8.7C-0.33 8.76 1.05 4.92 4.2 3.24 6.36 2.1 9.12 2.52 12 5.04c2.88-2.52 5.64-2.94 7.8-1.8 3.15 1.68 4.53 5.52 2.4 9.06C19.5 16.65 12 21 12 21z"/></svg>
+      </div>
+      <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+      <p class="message-text">
+        O amor nos trouxe até aqui e, com muita alegria, queremos dividir com você
+        um dos dias mais felizes das nossas vidas. Sua presença tornará esse momento
+        ainda mais <em>inesquecível</em>.
+      </p>
+      <p class="message-sign">Gabriel &amp; Keith</p>
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 520 40" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 22 C 45 10, 75 10, 110 22 S 175 34, 210 22 S 275 10, 310 22 S 375 34, 410 22 S 475 10, 510 22" fill="none" stroke="#cfe0dc" stroke-width="1.2"/>
+          <path d="M10 30 C 45 18, 75 18, 110 30 S 175 42, 210 30 S 275 18, 310 30 S 375 42, 410 30 S 475 18, 510 30" fill="none" stroke="#dbe8e5" stroke-width="0.9"/>
+          <circle cx="260" cy="8" r="2" fill="none" stroke="#d8cabb" stroke-width="0.8"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA -->
+  <section class="date-section" id="data">
+    <div class="container">
+      <div class="date-card reveal">
+        <div class="card-sea-icon" aria-hidden="true">
+          <svg viewBox="0 0 120 30" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 18 C 18 10, 30 10, 43 18 S 68 26, 81 18 S 100 10, 115 18" fill="none" stroke="#bfd3cf" stroke-width="1.1"/>
+            <path d="M20 25 C 30 20, 40 20, 50 25 S 70 30, 80 25 S 92 20, 100 24" fill="none" stroke="#d6e4e1" stroke-width="0.9"/>
+          </svg>
+        </div>
+        <p class="date-label">Reserve esta data</p>
+        <div class="date-grid">
+          <div class="date-side">Segunda-feira</div>
+          <div class="date-day">06</div>
+          <div class="date-side">Setembro</div>
+        </div>
+        <p class="date-year">2027</p>
+        <p class="date-time">às 16:00</p>
+
+        <div class="sea-motif" aria-hidden="true" style="margin: 18px auto -10px;">
+          <svg viewBox="0 0 120 30" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 18 C 18 10, 30 10, 43 18 S 68 26, 81 18 S 100 10, 115 18" fill="none" stroke="#bfd3cf" stroke-width="1.1"/>
+            <path d="M20 25 C 30 20, 40 20, 50 25 S 70 30, 80 25 S 92 20, 100 24" fill="none" stroke="#d6e4e1" stroke-width="0.9"/>
+          </svg>
+        </div>
+
+        <div class="countdown" id="countdown" aria-label="Contagem regressiva para o casamento">
+          <div class="count-box">
+            <span class="count-num" id="cd-days">--</span>
+            <span class="count-label">Dias</span>
+          </div>
+          <div class="count-box">
+            <span class="count-num" id="cd-hours">--</span>
+            <span class="count-label">Horas</span>
+          </div>
+          <div class="count-box">
+            <span class="count-num" id="cd-mins">--</span>
+            <span class="count-label">Minutos</span>
+          </div>
+          <div class="count-box">
+            <span class="count-num" id="cd-secs">--</span>
+            <span class="count-label">Segundos</span>
+          </div>
+        </div>
+        <p class="countdown-note" id="countdown-note">Contando os dias para o nosso "sim".</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCAL -->
+  <section class="venue" id="local">
+    <div class="container reveal">
+      <span class="eyebrow">Cerimônia &amp; Celebração</span>
+      <div class="divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.35-10.2-8.7C-0.33 8.76 1.05 4.92 4.2 3.24 6.36 2.1 9.12 2.52 12 5.04c2.88-2.52 5.64-2.94 7.8-1.8 3.15 1.68 4.53 5.52 2.4 9.06C19.5 16.65 12 21 12 21z"/></svg>
+      </div>
+      <div class="sea-motif" aria-hidden="true" style="margin: -6px auto 14px;">
+        <svg viewBox="0 0 120 30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 18 C 18 10, 30 10, 43 18 S 68 26, 81 18 S 100 10, 115 18" fill="none" stroke="#bfd3cf" stroke-width="1.1"/>
+          <path d="M20 25 C 30 20, 40 20, 50 25 S 70 30, 80 25 S 92 20, 100 24" fill="none" stroke="#d6e4e1" stroke-width="0.9"/>
+        </svg>
+      </div>
+
+      <div class="venue-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 22s-7-6.2-7-11.2a7 7 0 1 1 14 0c0 5-7 11.2-7 11.2z"/>
+          <circle cx="12" cy="10" r="2.7"/>
+        </svg>
+      </div>
+
+      <h2 class="venue-name">Analema Eventos</h2>
+      <span class="venue-tag">Casamento na praia</span>
+
+      <p class="venue-address">
+        <strong>Rua Félix Guizard, 596</strong><br />
+        Perequê-Açu, Ubatuba &mdash; SP
+      </p>
+
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Rua+F%C3%A9lix+Guizard%2C+596+Perequ%C3%AA-A%C3%A7u%2C+Ubatuba-SP" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M12 22s-7-6.2-7-11.2a7 7 0 1 1 14 0c0 5-7 11.2-7 11.2z"/><circle cx="12" cy="10" r="2.7"/></svg>
+        Ver no mapa
+      </a>
+    </div>
+  </section>
+
+  <!-- DETALHES -->
+  <section class="details-strip">
+    <div class="container reveal">
+      <div class="details-grid">
+        <div class="detail-item">
+          <div class="detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          </div>
+          <span class="detail-label">Data &amp; Horário</span>
+          <div class="detail-value">06 de Setembro de 2027<br/>às 16:00</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 22s-7-6.2-7-11.2a7 7 0 1 1 14 0c0 5-7 11.2-7 11.2z"/><circle cx="12" cy="10" r="2.7"/></svg>
+          </div>
+          <span class="detail-label">Local</span>
+          <div class="detail-value">Analema Eventos<br/>Ubatuba &mdash; SP</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 16c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M3 20c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M7 12l2-6h6l2 6"/><circle cx="12" cy="12" r="1.2"/></svg>
+          </div>
+          <span class="detail-label">Celebração</span>
+          <div class="detail-value">Casamento<br/>na praia</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIRMAÇÃO DE PRESENÇA -->
+  <section class="rsvp" id="confirmacao">
+    <div class="container reveal">
+      <span class="eyebrow">Confirmação de Presença</span>
+      <div class="divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.35-10.2-8.7C-0.33 8.76 1.05 4.92 4.2 3.24 6.36 2.1 9.12 2.52 12 5.04c2.88-2.52 5.64-2.94 7.8-1.8 3.15 1.68 4.53 5.52 2.4 9.06C19.5 16.65 12 21 12 21z"/></svg>
+      </div>
+      <div class="sea-motif" aria-hidden="true" style="margin: -6px auto 16px;">
+        <svg viewBox="0 0 120 30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 18 C 18 10, 30 10, 43 18 S 68 26, 81 18 S 100 10, 115 18" fill="none" stroke="#bfd3cf" stroke-width="1.1"/>
+          <path d="M20 25 C 30 20, 40 20, 50 25 S 70 30, 80 25 S 92 20, 100 24" fill="none" stroke="#d6e4e1" stroke-width="0.9"/>
+        </svg>
+      </div>
+      <p class="rsvp-text">
+        Sua presença é muito importante para nós.<br />
+        Pedimos a gentileza de confirmar até
+      </p>
+      <p class="rsvp-deadline">30 / 03 / 2027</p>
+      <p class="rsvp-note">Aguardamos a sua confirmação com carinho.</p>
+      <a class="whatsapp-btn" id="whatsappBtn" href="https://wa.me/5519997811193?text=Ol%C3%A1!%20Gostaria%20de%20confirmar%20minha%20presen%C3%A7a%20no%20casamento%20de%20Gabriel%20%26%20Keith%20no%20dia%2006%2F09%2F2027." target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.9a8.4 8.4 0 0 1-12.5 7.3L4 20l.9-3.8A8.4 8.4 0 1 1 20.5 11.9z"/><path d="M9.3 8.8c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.4-.2.8.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.4.4-.2.6-.7.8-1 .2-.3.4-.3.7-.2l1.8.9c.4.2.6.3.7.5.1.2.1 1-.2 1.7-.3.7-1.3 1.3-1.8 1.3-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.4z"/></svg>
+        Confirmar presença pelo WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- PRESENTES -->
+  <section class="gifts" id="presentes">
+    <div class="container reveal">
+      <span class="eyebrow">Lista de Presentes</span>
+      <div class="divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.35-10.2-8.7C-0.33 8.76 1.05 4.92 4.2 3.24 6.36 2.1 9.12 2.52 12 5.04c2.88-2.52 5.64-2.94 7.8-1.8 3.15 1.68 4.53 5.52 2.4 9.06C19.5 16.65 12 21 12 21z"/></svg>
+      </div>
+      <div class="sea-motif" aria-hidden="true">
+        <svg viewBox="0 0 120 30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 18 C 18 10, 30 10, 43 18 S 68 26, 81 18 S 100 10, 115 18" fill="none" stroke="#bfd3cf" stroke-width="1.1"/>
+          <path d="M20 25 C 30 20, 40 20, 50 25 S 70 30, 80 25 S 92 20, 100 24" fill="none" stroke="#d6e4e1" stroke-width="0.9"/>
+        </svg>
+      </div>
+      <h2 class="gifts-title">Presenteie com carinho</h2>
+      <p class="gifts-text">
+        Sua presença já é o nosso maior presente. Mas, se desejar nos mimar,
+        preparamos uma lista com muito amor.
+      </p>
+      <a class="gift-btn" href="presentes.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M15 22v-4a3 3 0 0 0-6 0v4"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>
+        Ver lista de presentes
+      </a>
+    </div>
+  </section>
+
+  <!-- ENCERRAMENTO -->
+  <section class="closing">
+    <div class="container reveal">
+      <span class="eyebrow">Esperamos por você</span>
+      <div class="divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.35-10.2-8.7C-0.33 8.76 1.05 4.92 4.2 3.24 6.36 2.1 9.12 2.52 12 5.04c2.88-2.52 5.64-2.94 7.8-1.8 3.15 1.68 4.53 5.52 2.4 9.06C19.5 16.65 12 21 12 21z"/></svg>
+      </div>
+      <div class="sea-motif" aria-hidden="true" style="margin: -6px auto 18px;">
+        <svg viewBox="0 0 120 30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 18 C 18 10, 30 10, 43 18 S 68 26, 81 18 S 100 10, 115 18" fill="none" stroke="#bfd3cf" stroke-width="1.1"/>
+          <path d="M20 25 C 30 20, 40 20, 50 25 S 70 30, 80 25 S 92 20, 100 24" fill="none" stroke="#d6e4e1" stroke-width="0.9"/>
+        </svg>
+      </div>
+      <p class="closing-phrase">
+        Será uma alegria imensa celebrar o amor ao som do mar,
+        com os pés na areia e o coração cheio de felicidade.
+        <span class="highlight">Venha viver esse momento com a gente.</span>
+      </p>
+      <p class="closing-names">Gabriel &amp; Keith</p>
+      <p class="closing-date">06 &bull; 09 &bull; 2027</p>
+    </div>
+  </section>
+
+  <div class="sea-footer" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,50 C120,40 240,62 360,50 C480,38 600,62 720,50 C840,38 960,62 1080,50 C1200,38 1320,58 1440,48" fill="none" stroke="#d5e3e0" stroke-width="1.2"/>
+      <path d="M0,62 C120,54 240,72 360,62 C480,52 600,72 720,62 C840,52 960,72 1080,62 C1200,52 1320,70 1440,60" fill="none" stroke="#e2ecea" stroke-width="1"/>
+      <path d="M705 28 C712 20 728 20 735 28 C728 26 712 26 705 28 Z" fill="none" stroke="#d8cabb" stroke-width="0.9"/>
+      <path d="M720 28 L720 18" fill="none" stroke="#d8cabb" stroke-width="0.7"/>
+      <path d="M714 28 L710 21" fill="none" stroke="#d8cabb" stroke-width="0.6"/>
+      <path d="M726 28 L730 21" fill="none" stroke="#d8cabb" stroke-width="0.6"/>
+    </svg>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-heart" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.35-10.2-8.7C-0.33 8.76 1.05 4.92 4.2 3.24 6.36 2.1 9.12 2.52 12 5.04c2.88-2.52 5.64-2.94 7.8-1.8 3.15 1.68 4.53 5.52 2.4 9.06C19.5 16.65 12 21 12 21z"/></svg>
+    </div>
+    <p>Com carinho, Gabriel &amp; Keith</p>
+  </footer>
+
+  <script>
+    // Opening cover
+    (function () {
+      const cover = document.getElementById('cover');
+      const btn = document.getElementById('openBtn');
+      function openInvite() {
+        cover.classList.add('hidden');
+        document.body.style.overflow = '';
+        // trigger reveals already in view
+        setTimeout(checkReveal, 200);
+      }
+      btn.addEventListener('click', openInvite);
+      // Prevent background scroll while cover is visible
+      document.body.style.overflow = 'hidden';
+    })();
+
+    // Scroll reveal
+    function checkReveal() {
+      const items = document.querySelectorAll('.reveal');
+      const trigger = window.innerHeight * 0.88;
+      items.forEach(function (el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < trigger) el.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', checkReveal, { passive: true });
+    window.addEventListener('load', checkReveal);
+
+    // Countdown
+    (function () {
+      const target = new Date('2027-09-06T16:00:00-03:00'); // horário de referência (pode ajustar)
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl = document.getElementById('cd-mins');
+      const secsEl = document.getElementById('cd-secs');
+      const note = document.getElementById('countdown-note');
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      function update() {
+        const now = new Date();
+        let diff = target - now;
+        if (diff <= 0) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minsEl.textContent = '00';
+          secsEl.textContent = '00';
+          note.textContent = 'Chegou o grande dia! 💍';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff %= (1000 * 60 * 60 * 24);
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff %= (1000 * 60 * 60);
+        const mins = Math.floor(diff / (1000 * 60));
+        const secs = Math.floor(diff / 1000);
+
+        daysEl.textContent = pad(days);
+        hoursEl.textContent = pad(hours);
+        minsEl.textContent = pad(mins);
+        secsEl.textContent = pad(secs);
+      }
+      update();
+      setInterval(update, 1000);
+    })();
+  </script>
+</body>
+</html>
